@@ -1,0 +1,215 @@
+<!-- BMIform.html -->
+<!--CSS inline internal, external(.CSS)
+JS inline internal (embaded code),external (js)-->
+<!DOCTYPE html>
+<!--html>head+body+footer-->
+<html>
+
+<head>
+    <title>JS: BMI Form</title>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 40px;
+        }
+
+
+        form {
+            width: 400px;
+            margin: 20px auto;
+            padding: 25px 35px;
+            background-color: white;
+            border: 2px solid #333;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #999;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        input:focus {
+            outline: none;
+            border: 2px solid #4CAF50;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+
+        #grt,
+        #bmi,
+        #result {
+            width: 470px;
+            margin: 10px auto;
+            padding: 12px;
+            background-color: white;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        #bmiImage {
+            display: block;
+            margin: 20px auto;
+            border-radius: 10px;
+            border: 2px solid #333;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+        }
+
+        .result-box {
+            width: 470px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            border: 2px solid black;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        #bmiImage {
+            display: block;
+            margin: 15px auto;
+            border-radius: 10px;
+        }
+    </style>
+    <script>
+
+        function calBMI() {
+            let fnme = document.getElementById("fname").value;
+            let lnme = document.getElementById("lname").value;
+            if (fnme == "") { //if fname is empty
+                alert("Please input your first name");
+                document.getElementById("fname").focus();//move cursor to id=fname
+                return;
+            }
+            //alert("Wasdee, "+fnme+" "+lnme);
+            document.getElementById("grt").innerHTML = "Wasdee, " + fnme + " " + lnme;
+            let weight = document.getElementById("weight").value; //อ่านค่า weight จากฟอร์ม
+            let height = document.getElementById("height").value; //อ่านค่า height จากฟอร์ม
+            if (weight == "" || (1.0 * weight) <= 0) {
+                alert("Invalid Weight (kg.), try it again.");
+                document.getElementById("weight").focus();
+                return;
+            }
+            if (height == "" || (1.0 * height) <= 0) {
+                alert("Invalid Height (cm.), try it again.");
+                document.getElementById("height").focus();
+                return;
+            }
+
+            let h_m = (1.0 * height) / 100;
+
+            let bmi = (1.0 * weight) / (h_m ** 2);
+
+            document.getElementById("bmi").innerHTML =
+                "BMI = " + bmi.toFixed(2);
+
+            let result = "";
+            if (bmi < 18.5) {
+                result = "Underweight";
+                document.getElementById("bmiImage").src = "Underweight.jpg";
+
+            }
+            else if (bmi < 25) {
+                result = "Normal";
+                document.getElementById("bmiImage").src = "Normal.jpg";
+
+            }
+            else {
+                result = "Overweight";
+                document.getElementById("bmiImage").src = "Overweight.jpg";
+
+            }
+
+
+            document.getElementById("result").innerHTML =
+                "Result: " + result;
+        }
+        function checkError() {
+            let weight = document.getElementById("weight").value;
+            if (weight == "" || (1.0 * weight) <= 0) {
+                alert("Invalid Weight (kg.), try it again.");
+                document.getElementById("weight").style.borderColor = "red";
+                document.getElementById("weight").focus();
+                return;
+            }
+            document.getElementById("weight").style.borderColor = "black";
+        }
+
+    </script>
+</head>
+
+<body>
+    <!---h1+p3*3+form-->
+    <h1>BMI Form</h1>
+    <form>
+        <p>
+            <label for="fname">First Name*:</label><br>
+            <input type="text" id="fname" name="fname" placeholder="ระบุชื่อ" required>
+        </p>
+        <p>
+            <label for="lname">Last Name*:</label><br>
+            <input type="text" id="lname" name="lname" placeholder="ระบุนามสกุล">
+        </p>
+        <p>
+            <label for="mid">Weiht (kg.)*:</label><br>
+            <input type="number" id="weight" name="weight" placeholder="ระบุน้ำหนัก" required>
+        </p>
+        <p>
+            <label for="fin">Height (cm.)*:</label><br>
+            <input onchange="checkError()" type="number" id="height" name="height" placeholder="ระบุส่วนสูง" required>
+        </p>
+        <p> <button type="button" onclick="calBMI()">Calculate</button></p>
+
+    </form>
+    <div class="result-box">
+
+        <p id="grt">Hello, ชื่อ นามสกุล</p>
+
+        <p id="bmi">BMI=???</p>
+
+        <p id="result">Result:Normal/Overweight/Underweight</p>
+
+        <img id="bmiImage" src="Normal.jpg" width="200">
+
+    </div>
+</body>
+<footer>Copyright &copy; 2026 by Firdao</footer>
+
+</html>
